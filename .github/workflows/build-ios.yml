@@ -5,7 +5,7 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-15 # 若遇排隊超時可改回 macos-15-intel 或 macos-26
+    runs-on: runs-on: macos-26-intel # 若遇排隊超時可改回 macos-15-intel 或 macos-26
 
     steps:
       - name: Checkout repository
