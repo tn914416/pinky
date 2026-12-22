@@ -1,23 +1,15 @@
 name: Build Pinky iOS (Lite Unsigned IPA)
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: # 允許在 GitHub 網頁手動點擊執行
 
 jobs:
   build-ios:
-    runs-on: macos-15-intel
+    runs-on: macos-15 # 使用 GitHub 免費提供的最新 macOS 環境
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Select Latest Xcode
-        run: |
-          ls -la /Applications/
-          LATEST_XCODE=$(ls -d /Applications/Xcode*.app | sort -V | tail -n 1)
-          echo "Selected Xcode: $LATEST_XCODE"
-          sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
-          xcodebuild -version
 
       - name: Set up Go
         uses: actions/setup-go@v5
@@ -35,7 +27,8 @@ jobs:
       - name: Package .app into Unsigned .ipa
         run: |
           mkdir -p Payload
-          APP_PATH=$(find ios/app/build -name "PinkyLite.app" -type d | head -n 1)
+          # 尋找 build.sh 產出的 .app 檔案並複製進 Payload
+          APP_PATH=$(find build -name "*.app" -type d | head -n 1)
           echo "Found app at: $APP_PATH"
           cp -r "$APP_PATH" Payload/
           zip -r Pinky-Lite-Unsigned.ipa Payload
